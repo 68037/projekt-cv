@@ -128,3 +128,56 @@ button[type="submit"]:hover {
   margin-top: 5px;
   font-weight: bold;
 }
+
+.note-input-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.note-input-container input {
+  flex-grow: 1;
+  margin: 0;
+}
+.note-input-container button {
+  width: auto;
+}
+.styled-list {
+  list-style-type: none;
+  padding: 0;
+}
+.styled-list li {
+  background: #fff;
+  border: 2px solid #d5f5e3;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.styled-list li button.delete-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.styled-list li button.delete-btn:hover {
+  background: #c0392b;
+}
+.header-btn {
+  padding: 10px;
+  cursor: pointer;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  margin-right: 10px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

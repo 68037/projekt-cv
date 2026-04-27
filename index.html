@@ -11,27 +11,10 @@
       <h1>Artem Petriuk</h1>
       <img src="photo.jpg" alt="Zdjęcie profilowe Artema Petriuka" />
       <div style="margin-top: 15px">
-        <button
-          id="theme-btn"
-          style="
-            padding: 10px;
-            cursor: pointer;
-            border-radius: 5px;
-            border: 1px solid #333;
-            margin-right: 10px;
-          "
-        >
+        <button id="theme-btn" class="header-btn">
           Zmień motyw na zielony
         </button>
-        <button
-          id="toggle-btn"
-          style="
-            padding: 10px;
-            cursor: pointer;
-            border-radius: 5px;
-            border: 1px solid #333;
-          "
-        >
+        <button id="toggle-btn" class="header-btn">
           Ukryj sekcję Projekty
         </button>
       </div>
@@ -73,18 +56,27 @@
         </p>
       </section>
 
+      <section>
+        <h2>Umiejętności</h2>
+        <ul id="skills-list"></ul>
+      </section>
+
       <section id="sekcja-projekty">
         <h2>Projekty</h2>
-        <ul>
-          <li>
-            <strong>E-commerce: Sklep z meblami</strong> - W pełni funkcjonalny
-            sklep internetowy (Fullstack).
-          </li>
-          <li>
-            <strong>Zbiór mniejszych projektów na GitHub</strong> - Aplikacje i
-            komponenty UI.
-          </li>
-        </ul>
+        <ul id="projects-list"></ul>
+      </section>
+
+      <section>
+        <h2>Moje Notatki (Local Storage)</h2>
+        <div class="note-input-container">
+          <input
+            type="text"
+            id="note-input"
+            placeholder="Wpisz nową notatkę..."
+          />
+          <button id="add-note-btn">Dodaj</button>
+        </div>
+        <ul id="notes-list" class="styled-list"></ul>
       </section>
 
       <section>
@@ -95,7 +87,6 @@
             <input type="text" id="imie" name="imie" placeholder="Wpisz imię" />
             <span class="error-msg" id="error-imie"></span>
           </div>
-
           <div class="form-group">
             <label for="nazwisko">Nazwisko:</label>
             <input
@@ -106,7 +97,6 @@
             />
             <span class="error-msg" id="error-nazwisko"></span>
           </div>
-
           <div class="form-group">
             <label for="email">E-mail:</label>
             <input
@@ -117,7 +107,6 @@
             />
             <span class="error-msg" id="error-email"></span>
           </div>
-
           <div class="form-group">
             <label for="wiadomosc">Wiadomość:</label>
             <textarea
@@ -128,7 +117,6 @@
             ></textarea>
             <span class="error-msg" id="error-wiadomosc"></span>
           </div>
-
           <button type="submit" id="submit-btn">Wyślij wiadomość</button>
           <p
             id="success-msg"
