@@ -68,11 +68,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!notesList) return;
     notesList.innerHTML = "";
     const notes = getNotes();
-
     notes.forEach((note, index) => {
       const li = document.createElement("li");
       li.textContent = note;
-
       const deleteBtn = document.createElement("button");
       deleteBtn.textContent = "Usuń";
       deleteBtn.className = "delete-btn";
@@ -82,7 +80,6 @@ document.addEventListener("DOMContentLoaded", () => {
         saveNotes(currentNotes);
         renderNotes();
       };
-
       li.appendChild(deleteBtn);
       notesList.appendChild(li);
     });
@@ -100,7 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
   renderNotes();
 
   const form = document.getElementById("contact-form");
@@ -148,8 +144,46 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       if (isValid) {
-        document.getElementById("success-msg").style.display = "block";
-        form.reset();
+        const submitBtn = document.getElementById("submit-btn");
+        submitBtn.textContent = "Wysyłanie danych...";
+        submitBtn.disabled = true;
+
+        const formData = {
+          imie: imie,
+          nazwisko: nazwisko,
+          email: email,
+          wiadomosc: wiadomosc,
+          data_wyslania: new Date().toISOString(),
+        };
+
+        const BACKEND_URL =
+          "https://69ef3507112e1b968e242f34.mockapi.io/wiadomosci";
+
+        fetch(BACKEND_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        })
+          .then((response) => {
+            if (response.ok) {
+              document.getElementById("success-msg").style.display = "block";
+              document.getElementById("success-msg").textContent =
+                "Formularz wysłany! Dane zapisano w bazie.";
+              form.reset();
+            } else {
+              alert("Błąd serwera podczas wysyłania.");
+            }
+          })
+          .catch((error) => {
+            console.error("Błąd sieci:", error);
+            alert("Wystąpił błąd sieci.");
+          })
+          .finally(() => {
+            submitBtn.textContent = "Wyślij wiadomość";
+            submitBtn.disabled = false;
+          });
       }
     });
   }
