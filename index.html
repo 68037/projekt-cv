@@ -10,7 +10,6 @@
     <header>
       <h1>Artem Petriuk</h1>
       <img src="photo.jpg" alt="Zdjęcie profilowe Artema Petriuka" />
-
       <div style="margin-top: 15px">
         <button
           id="theme-btn"
@@ -74,42 +73,75 @@
         </p>
       </section>
 
-      <section>
-        <h2>Umiejętności</h2>
-        <ul>
-          <li>Zaawansowana znajomość JavaScript (ES6+)</li>
-          <li>Biegłe tworzenie interfejsów użytkownika w React.js</li>
-          <li>Tworzenie aplikacji serwerowych (backend) w Node.js</li>
-          <li>Znajomość semantycznego HTML5 oraz CSS3</li>
-          <li>Biegła obsługa systemu kontroli wersji Git</li>
-        </ul>
-      </section>
-
       <section id="sekcja-projekty">
         <h2>Projekty</h2>
         <ul>
           <li>
             <strong>E-commerce: Sklep z meblami</strong> - W pełni funkcjonalny
-            sklep internetowy (Fullstack). Aplikacja pozwala na przeglądanie
-            katalogu, zarządzanie koszykiem oraz realizację zamówień.
+            sklep internetowy (Fullstack).
           </li>
           <li>
             <strong>Zbiór mniejszych projektów na GitHub</strong> - Aplikacje i
-            komponenty UI testujące nowe biblioteki.
+            komponenty UI.
           </li>
         </ul>
       </section>
 
       <section>
-        <h2>Doświadczenie</h2>
-        <article>
-          <h3>Fullstack Web Developer (Projekty własne)</h3>
-          <p>Okres: 2024 - obecnie</p>
-          <p>
-            Samodzielne projektowanie, tworzenie i wdrażanie zaawansowanych
-            aplikacji webowych z wykorzystaniem technologii JS.
+        <h2>Napisz do mnie</h2>
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="imie">Imię:</label>
+            <input type="text" id="imie" name="imie" placeholder="Wpisz imię" />
+            <span class="error-msg" id="error-imie"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="nazwisko">Nazwisko:</label>
+            <input
+              type="text"
+              id="nazwisko"
+              name="nazwisko"
+              placeholder="Wpisz nazwisko"
+            />
+            <span class="error-msg" id="error-nazwisko"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail:</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="twoj@email.com"
+            />
+            <span class="error-msg" id="error-email"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="wiadomosc">Wiadomość:</label>
+            <textarea
+              id="wiadomosc"
+              name="wiadomosc"
+              rows="4"
+              placeholder="Wpisz swoją wiadomość..."
+            ></textarea>
+            <span class="error-msg" id="error-wiadomosc"></span>
+          </div>
+
+          <button type="submit" id="submit-btn">Wyślij wiadomość</button>
+          <p
+            id="success-msg"
+            style="
+              color: green;
+              font-weight: bold;
+              display: none;
+              margin-top: 10px;
+            "
+          >
+            Formularz wysłany poprawnie!
           </p>
-        </article>
+        </form>
       </section>
     </main>
 
